@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Study Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Study Buddy</h1>
+      <p class="subtitle">Paste notes → Generate flashcards → Save your deck</p>
+    </header>
+
+    <section id="auth">
+      <h2>Sign In</h2>
+      <div class="row">
+        <input id="email" type="email" placeholder="Email" />
+        <input id="password" type="password" placeholder="Password" />
+      </div>
+      <div class="row">
+        <button onclick="register()">Register</button>
+        <button onclick="login()">Login</button>
+      </div>
+      <p id="authStatus"></p>
+    </section>
+
+    <section id="generator">
+      <h2>Create Flashcards</h2>
+      <textarea id="notes" placeholder="Paste your study notes here..."></textarea>
+      <button onclick="generate()">Generate 5 Flashcards</button>
+      <button onclick="saveCards()">Save Cards (auth)</button>
+    </section>
+
+    <section id="results">
+      <h2>Generated Cards</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section id="library">
+      <h2>Your Saved Cards</h2>
+      <button onclick="loadSaved()">Load My Cards</button>
+      <div id="saved" class="cards"></div>
+    </section>
+
+    <footer>
+      <p>Built for Vibe Coding 4-3-2 • Minimal • Sleek • Utilitarian</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

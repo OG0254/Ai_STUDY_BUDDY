@@ -1,0 +1,40 @@
+version: "3.9"
+services:
+  db:
+    image: mysql:8.0
+    container_name: studybuddy_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pw
+      MYSQL_DATABASE: studybuddy
+      MYSQL_USER: study
+      MYSQL_PASSWORD: study_pw
+    ports:
+      - "3306:3306"
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: studybuddy_backend
+    environment:
+      DB_HOST: db
+      DB_USER: study
+      DB_PASS: study_pw
+      DB_NAME: studybuddy
+      HF_TOKEN: ${HF_TOKEN}
+      SECRET_KEY: ${SECRET_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"
